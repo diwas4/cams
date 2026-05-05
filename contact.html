@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project I</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body{
+            font-family: 'Outfit';
+            background: linear-gradient(#ffdad5, #fff7f9);
+        }
+        .contact-container{
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+        }
+        .contact-left{
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 10px;
+        }
+        .contact-left-title h2{
+            font-weight: 600;
+            color: #a363aa;
+            font-size: 40px;
+            margin-bottom: 2px;
+        }
+        .contact-left-title hr{
+            border: none;
+            width: 120px;
+            height: 5px;
+            background-color: #a363aa;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .contact-inputs{
+            width: 350px;
+            height: 40px;
+            border: none;
+            outline: none;
+            padding-left: 25px;
+            font-weight: 500;
+            color: #666;
+            border-radius: 50px;
+        }
+        .contact-left textarea{
+            height: 120px;
+            padding-top: 15px;
+            border-radius: 20px;
+        }
+        .contact-inputs:focus{
+            border: 2px solid #ff994f;
+        }
+        .contact-inputs::placeholder{
+            color: #a9a9a9;
+        }
+        .contact-left button{
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            font-size: 16px;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(270deg, #ff994f, #fa6d86);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+    <div class="wrapper">
+        <div class="border"></div>
+        <div class="top_nav">
+            <div class="left">
+                <div class="cams"><p>Cricket Academy Management System</p></div>
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="signup.php">SIGNUP</a></li>
+                    <li><a href="login.php">LOGIN</a></li>
+                
+                </ul>
+            </div>
+        </div>
+        <div class="bottom_nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="coach.php">Coach</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="reg.php">Registration</a></li>
+            </ul>
+        </div>
+    </div>
+    </nav>
+    <div class="contact-container">
+        <form action="https://api.web3forms.com/submit" method="POST" class="contact-left">
+            <div class="contact-left-title">
+                <h2>Send Us Message</h2>
+                <hr>
+            </div>
+            <input type="hidden" name="access_key" value="d7d0cf9f-3614-4c2c-920b-980d343de4c9">
+
+            <p>First Name*</p>
+            <input type="text" name="first-name" placeholder="Enter your first name" class="contact-inputs" required>
+            <p>Last Name*</p>
+            <input type="text" name="last-name" placeholder="Enter your last name" class="contact-inputs" required>
+            <p>Email*</p>
+            <input type="email" name="email" placeholder="Enter your email" class="contact-inputs" required>
+            <p>Message*</p>
+            <textarea name="message" placeholder="Enter your message" class="contact-inputs" required></textarea>
+            <button type="submit">Submit <img src="assets/arrow_icon.png" alt=""></button>
+
+        </form>
+    </div>
+</body>
+</html>
