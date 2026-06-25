@@ -1,7 +1,5 @@
-
 <?php
-include('database/dbconfig.php');
-session_start();
+include('security.php');
 include ('includes/header.php');
 include ('includes/navbar.php');
 
@@ -20,14 +18,13 @@ if(isset($_POST['update'])) {
     $contact = $_POST['contact'];
     $email = $_POST['email'];
 
-    // Handle Image Upload
     if (!empty($_FILES['photo']['name'])) {
         $photo_name = $_FILES['photo']['name'];
         $photo_tmp = $_FILES['photo']['tmp_name'];
         $photo_path = "uploads/" . $photo_name;
 
         // Move uploaded file to uploads directory
-        move_uploaded_file($photo_tmp, $photo_path);
+        move_uploaded_file($photo_tmp, "../" . $photo_path);
 
 
     $sql = "UPDATE coaches SET 
@@ -100,7 +97,7 @@ if(isset($_POST['update'])) {
 
             <div class="mb-3">
                 <label class="form-label">Current Photo:</label><br>
-                <img src="<?php echo $coach['photo']; ?>" width="150px">
+                <img src="../<?php echo $coach['photo']; ?>" width="150px">
             </div>
 
             <div class="mb-3">

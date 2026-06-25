@@ -1,6 +1,5 @@
 <?php
-include('database/dbconfig.php');
-session_start(); 
+include('security.php');
 include ('includes/header.php');
 include ('includes/navbar.php');
 
@@ -93,33 +92,6 @@ if (isset($_POST['add'])) {
 </form>
 </body>
 </html>
-<?php
-
-if(isset($_POST['add'])) {
-    $name = $_POST['name'];
-    $experience = $_POST['experience'];
-    $specialization = $_POST['specialization'];
-    $achievements = $_POST['achievements'];
-    $contact = $_POST['contact'];
-    $email = $_POST['email'];
-
-    // ✅ Handle Image Upload
-    $photo_name = $_FILES['photo']['name'];
-    $photo_tmp = $_FILES['photo']['tmp_name'];
-    $photo_path = "uploads/" . $photo_name; // ✅ Folder to store images
-    move_uploaded_file($photo_tmp, "../$photo_path");
-
-    // Insert into database
-    $sql = "INSERT INTO coaches (name, experience, specialization, achievements, contact, email, photo) 
-            VALUES ('$name', '$experience', '$specialization', '$achievements' '$contact', '$email', '$photo_path')";
-
-    if(mysqli_query($connection, $sql)){
-        echo "<script>alert('Coach added successfully!'); window.location.href='manage_coach.php';</script>";
-    } else {
-        echo "Error: " . mysqli_error($connection);
-    }
-}
-?>
 
 <?php 
 include ('includes/scripts.php');

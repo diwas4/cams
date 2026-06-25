@@ -83,7 +83,7 @@ $result = mysqli_query($connection, "SELECT name, experience, specialization, ac
     </nav>
     <div class="position">
     <h1>Coach Details</h1>
-    <p class="desc">
+    <p class="desc"></p>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px;">
     <?php while($row = mysqli_fetch_assoc($result)) { ?>

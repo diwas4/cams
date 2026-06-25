@@ -477,39 +477,4 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 }
 ?>
-<?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $player_name = $_POST['player_name'];
-    $category = $_POST['category'];
-    $coach_id = $_POST['coach_id']; // This now correctly refers to 'id' column in coaches table
 
-    // Check if the coach has available slots
-    $checkQuery = "SELECT player_count FROM adminpanel.coaches WHERE id = ?"; // Ensure you're checking in the 'adminpanel' database
-    $stmt = $conn->prepare($checkQuery);
-    $stmt->bind_param("i", $coach_id);
-    $stmt->execute();
-    $stmt->bind_result($player_count);
-    $stmt->fetch();
-    $stmt->close();
-
-    if ($player_count < 30) {
-        // Insert player details into player_registration table (change 'players' to 'player_registration')
-        $insertQuery = "INSERT INTO player_registration (name, category, assigned_coach_id) VALUES (?, ?, ?)";
-        $stmt = $conn->prepare($insertQuery);
-        $stmt->bind_param("ssi", $player_name, $category, $coach_id);
-        $stmt->execute();
-        $stmt->close();
-
-        // Increase the player count for the assigned coach in the coaches table
-        $updateCoachQuery = "UPDATE adminpanel.coaches SET player_count = player_count + 1 WHERE id = ?";
-        $stmt = $conn->prepare($updateCoachQuery);
-        $stmt->bind_param("i", $coach_id);
-        $stmt->execute();
-        $stmt->close();
-
-        echo "Registration successful! Coach assigned.";
-    } else {
-        echo "This coach has reached the maximum limit. Please choose another.";
-    }
-}
-?>

@@ -489,7 +489,7 @@ $result = mysqli_fetch_assoc($data);
 </html>
 
 <?php
-    if($_POST['update'])
+    if(isset($_POST['update']))
     {
         $filename = $_FILES["uploadfile"]["name"];
         $tempname = $_FILES["uploadfile"]["tmp_name"];
@@ -538,8 +538,5 @@ else
 {
     echo "<script>alert('Failed To Update');</script>";
 }
-}
-else{
-    echo "Error Occurred";
 }
 ?>

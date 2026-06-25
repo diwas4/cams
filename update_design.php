@@ -27,27 +27,27 @@ $result = mysqli_fetch_assoc($data);
 		<form method="post" autocomplete="off" onsubmit="return validation()">
 			<h1>Update User Info</h1>
 			<div class="input-box">
-				<input type="text" name="full_name" value="<?php echo $result['full_name']; ?>" placeholder="Full Name" required>
+				<input type="text" name="full_name" id="full_name" value="<?php echo $result['full_name']; ?>" placeholder="Full Name" required>
 				<br><span id="full_namee"></span>
 				<i class='bx bxs-user' ></i>
 			</div>
 			<div class="input-box">
-				<input type="text" name="username" value="<?php echo $result['username']; ?>" placeholder="Username" required>
-				<br><span id="'usernamee"></span>
+				<input type="text" name="username" id="username" value="<?php echo $result['username']; ?>" placeholder="Username" required>
+				<br><span id="usernamee"></span>
 				<i class='bx bxs-user' ></i>
 			</div>
 			<div class="input-box">
-				<input type="number" name="mbl_number" value="<?php echo $result['mbl_number']; ?>" placeholder="Mobile Number" required>
+				<input type="number" name="mbl_number" id="mbl_number" value="<?php echo $result['mbl_number']; ?>" placeholder="Mobile Number" required>
 				<br><span id="mbl_numberr"></span>
 				<i class='bx bxs-user' ></i>
 			</div>
 			<div class="input-box">
-				<input type="email" name="email" value="<?php echo $result['email']; ?>" placeholder="Email Address" required>
+				<input type="email" name="email" id="email" value="<?php echo $result['email']; ?>" placeholder="Email Address" required>
 				<br><span id="emaill"></span>
 				<i class='bx bxs-user' ></i>
 			</div>
 			<div class="input-box">
-				<input type="password" name="password" value="<?php echo $result['password']; ?>" placeholder="Password" required>
+				<input type="password" name="password" id="password" value="<?php echo $result['password']; ?>" placeholder="Password" required>
 				<br><span id="passwordd"></span>
 				<i class='bx bxs-lock-alt'></i>
 			</div>

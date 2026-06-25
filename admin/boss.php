@@ -127,8 +127,6 @@ include('includes/navbar.php');
                                                 <h5>TOTAL COACHES</h5></div>
                                                 <div class="row no-gutters align-items-center">
                                                 <?php
-                                                include("connection.php");
-
                                                 $query = "SELECT * FROM coaches";
                                                 $data = mysqli_query($connection, $query);
 

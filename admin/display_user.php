@@ -34,7 +34,7 @@
 
 
 <?php
-session_start();
+include('security.php');
 include('includes/header.php');
 include('includes/navbar.php');
 ?>
@@ -73,7 +73,7 @@ if($total != 0)
             <td>".$result['username']."</td>
             <td>".$result['mbl_number']."</td>
             <td>".$result['email']."</td>
-            <td><a href='../update_design.php?id=$result[id]'><input type='submit' value='Update' class='Update'></a>
+            <td><a href='../update_design.php?id=$result[id]'><input type='submit' value='Update' class='update'></a>
 
             <a href='../delete_user.php?id=$result[id]'><input type='submit' value='Delete' class='delete' onclick='return diwas()'></a></td>
         </tr>";

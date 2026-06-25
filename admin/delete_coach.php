@@ -1,5 +1,5 @@
 <?php
-include('database/dbconfig.php');
+include('security.php');
 
 if(isset($_GET['id'])) {
     $id = $_GET['id'];

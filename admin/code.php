@@ -38,11 +38,6 @@ if (isset($_POST['registerbtn']))
         $_SESSION['status'] = "Passwords do not match!";
         header('Location: register.php');
     }
-} 
-else 
-{
-    $_SESSION['status'] = "Invalid Access!";
-    header('Location: register.php');
 }
 
 if (isset($_POST['edit_btn'])) {

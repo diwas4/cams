@@ -57,7 +57,7 @@ include('includes/navbar.php');
             <?php
             if (isset($_SESSION['success'])&& $_SESSION['success']!='')
             {
-                echo '<h2 class="bg-primary text-white">'.$_SESSION['success'].'</h2';
+                echo '<h2 class="bg-primary text-white">'.$_SESSION['success'].'</h2>';
                 unset($_SESSION['success']);
             }
             else

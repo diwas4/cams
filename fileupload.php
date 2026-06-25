@@ -1,6 +1,6 @@
 <?php
     error_reporting(0);
-    include("conn.php")
+    include("conn.php");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,13 +16,13 @@
 </html>
 
 <?php
-    
-    $filename = $_FILES["uploadfile"]["name"];
-    $tempname = $_FILES["uploadfile"]["tmp_name"];
-    $folder = "images/".$filename;
-    
-    move_uploaded_file($tempname, $folder);
+    if (isset($_POST['submit']) && isset($_FILES['uploadfile'])) {
+        $filename = $_FILES["uploadfile"]["name"];
+        $tempname = $_FILES["uploadfile"]["tmp_name"];
+        $folder = "images/".$filename;
+        
+        move_uploaded_file($tempname, $folder);
 
-    echo "<img src = '$folder' height='100px' width='100px'> ";
-    
+        echo "<img src = '$folder' height='100px' width='100px'> ";
+    }
 ?>

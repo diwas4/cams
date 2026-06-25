@@ -1,6 +1,5 @@
 <?php 
-session_start();
-// include('security.php');
+include('security.php');
 include('includes/header.php');
 include('includes/navbar.php');
 ?>
